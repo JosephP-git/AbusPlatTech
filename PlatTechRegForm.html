@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registration Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+  --bg: linear-gradient(135deg, #667eea, #764ba2);
+  --card-bg: #ffffff;
+  --text: #333333;
+  --input-bg: #ffffff;
+  --input-border: #cccccc;
+  --accent: #5865f2;
+  --accent-hover: #4752c4;
+  --error: #d32f2f;
+  --success: #2e7d32;
+  --header-bg: #ff1616;
+  --header-text: #ffffff;
+}
+
+
+body.dark {
+  --bg: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --card-bg: #2b2b2b;
+  --text: #e0e0e0;
+  --input-bg: #3a3a3a;
+  --input-border: #555555;
+  --accent: #7289da;
+  --accent-hover: #5b6eae;
+  --header-bg: #081fba;
+}
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+
+    .theme-toggle {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: var(--header-text);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .form-body {
+      padding: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 4px;
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: border 0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 40px;
+    }
+
+    .toggle-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #999;
+      font-size: 1rem;
+    }
+
+    .toggle-icon:hover {
+      color: var(--accent);
+    }
+
+    .error {
+      color: var(--error);
+      font-size: 0.75rem;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .checkbox-group input {
+      width: auto;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .success {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--success);
+      color: #ffffff;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.85rem;
+    }
+
+    .footer-text a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .full-width {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Registration Form</h2>
+      <button type="button" id="themeToggle" class="theme-toggle">
+        <i class="fas fa-moon"></i> Dark Mode
+      </button>
+    </div>
+
+    <div class="form-body">
+      <form id="regForm">
+        <div class="grid">
+          <!-- First Name -->
+          <div class="field">
+            <label for="firstName"><i class="fas fa-user"></i> First Name</label>
+            <input type="text" id="firstName" placeholder="First Name" />
+            <div id="firstNameError" class="error"></div>
+          </div>
+
+          <!-- Last Name -->
+          <div class="field">
+            <label for="lastName"><i class="fas fa-user"></i> Last Name</label>
+            <input type="text" id="lastName" placeholder="Last Name" />
+            <div id="lastNameError" class="error"></div>
+          </div>
+
+          <!-- Username -->
+          <div class="field">
+            <label for="username"><i class="fas fa-user"></i> Username</label>
+            <input type="text" id="username" placeholder="Username" />
+            <div id="usernameError" class="error"></div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="field">
+            <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+            <input type="tel" id="phone" placeholder="Phone Number" />
+            <div id="phoneError" class="error"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="field full-width">
+            <label for="email"><i class="fas fa-envelope"></i> Your E-Mail Address</label>
+            <input type="email" id="email" placeholder="Your E-Mail Address" />
+            <div id="emailError" class="error"></div>
+          </div>
+
+          <!-- Gender -->
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+            <div id="genderError" class="error"></div>
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="field">
+            <label for="dob"><i class="fas fa-calendar"></i> Date Of Birth</label>
+            <input type="date" id="dob" placeholder="DD/MM/YY" />
+            <div id="dobError" class="error"></div>
+          </div>
+
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country">
+              <option value="">Select Country</option>
+              <option value="Philippines">Philippines</option>
+              <option value="USA">USA</option>
+              <option value="Canada">Canada</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="company">Your Company's Name</label>
+            <input type="text" id="company" placeholder="Your Company's Name" />
+          </div>
+
+          <div class="field">
+            <label for="homeAddress"><i class="fas fa-home"></i> Home Address</label>
+            <textarea id="homeAddress" rows="2" placeholder="Home Address"></textarea>
+            <div id="homeAddressError" class="error"></div>
+          </div>
+
+          <div class="field">
+            <label for="officeAddress"><i class="fas fa-building"></i> Office Address</label>
+            <textarea id="officeAddress" rows="2" placeholder="Office Address"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="password"><i class="fas fa-lock"></i> Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" placeholder="Password" />
+              <i class="fas fa-eye toggle-icon" id="togglePassword"></i>
+            </div>
+            <div id="passwordError" class="error"></div>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="confirmPassword" placeholder="Confirm Password" />
+              <i class="fas fa-eye toggle-icon" id="toggleConfirmPassword"></i>
+            </div>
+            <div id="confirmPasswordError" class="error"></div>
+          </div>
+        </div>
+
+        <div class="field full-width">
+          <div class="checkbox-group">
+            <input type="checkbox" id="terms" />
+            <label for="terms">I agree with the terms & conditions.</label>
+          </div>
+          <div id="termsError" class="error"></div>
+        </div>
+
+        <div class="field full-width">
+          <div class="checkbox-group">
+            <input type="checkbox" id="offers" />
+            <label for="offers">Receive best offers and updates.</label>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Register</button>
+        <div id="successMsg" class="success"></div>
+
+        <p class="footer-text">Already have an account? <a href="#">Login</a></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("regForm");
+    const themeToggle = document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeToggle.innerHTML = isDark
+        ? '<i class="fas fa-sun"></i> Light Mode'
+        : '<i class="fas fa-moon"></i> Dark Mode';
+    });
+
+    function setupPasswordToggle(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      
+      icon.addEventListener("click", () => {
+        const isPassword = input.type === "password";
+        input.type = isPassword ? "text" : "password";
+        icon.classList.toggle("fa-eye");
+        icon.classList.toggle("fa-eye-slash");
+      });
+    }
+
+    setupPasswordToggle("password", "togglePassword");
+    setupPasswordToggle("confirmPassword", "toggleConfirmPassword");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const username = document.getElementById("username").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const gender = document.getElementById("gender").value;
+      const dob = document.getElementById("dob").value;
+      const homeAddress = document.getElementById("homeAddress").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const terms = document.getElementById("terms").checked;
+
+      const firstNameError = document.getElementById("firstNameError");
+      const lastNameError = document.getElementById("lastNameError");
+      const usernameError = document.getElementById("usernameError");
+      const phoneError = document.getElementById("phoneError");
+      const emailError = document.getElementById("emailError");
+      const genderError = document.getElementById("genderError");
+      const dobError = document.getElementById("dobError");
+      const homeAddressError = document.getElementById("homeAddressError");
+      const passwordError = document.getElementById("passwordError");
+      const confirmPasswordError = document.getElementById("confirmPasswordError");
+      const termsError = document.getElementById("termsError");
+      const successMsg = document.getElementById("successMsg");
+
+      [firstNameError, lastNameError, usernameError, phoneError, emailError, 
+       genderError, dobError, homeAddressError, passwordError, 
+       confirmPasswordError, termsError].forEach(el => el.textContent = "");
+      successMsg.style.display = "none";
+
+      const lettersOnly = /^[A-Za-z]+$/;
+      const usernamePattern = /^[A-Za-z0-9_]{3,20}$/;
+      const phonePattern = /^(\+639|09)\d{9}$/;
+
+      if (!firstName) {
+        firstNameError.textContent = "First name is required.";
+        valid = false;
+      } else if (!lettersOnly.test(firstName)) {
+        firstNameError.textContent = "Letters only.";
+        valid = false;
+      }
+
+      if (!lastName) {
+        lastNameError.textContent = "Last name is required.";
+        valid = false;
+      } else if (!lettersOnly.test(lastName)) {
+        lastNameError.textContent = "Letters only.";
+        valid = false;
+      }
+
+      if (!username) {
+        usernameError.textContent = "Username is required.";
+        valid = false;
+      } else if (!usernamePattern.test(username)) {
+        usernameError.textContent = "3-20 characters (letters, numbers, _ only).";
+        valid = false;
+      }
+
+      if (!phone) {
+        phoneError.textContent = "Phone is required.";
+        valid = false;
+      } else if (!phonePattern.test(phone)) {
+        phoneError.textContent = "Use 09123456789 or +639123456789.";
+        valid = false;
+      }
+
+      if (!email) {
+        emailError.textContent = "Email is required.";
+        valid = false;
+      } else if (!email.includes("@")) {
+        emailError.textContent = "Enter a valid email.";
+        valid = false;
+      }
+
+      if (!gender) {
+        genderError.textContent = "Please select a gender.";
+        valid = false;
+      }
+
+      if (!dob) {
+        dobError.textContent = "Date of birth is required.";
+        valid = false;
+      }
+
+      if (!homeAddress) {
+        homeAddressError.textContent = "Home address is required.";
+        valid = false;
+      }
+
+      if (!password) {
+        passwordError.textContent = "Password is required.";
+        valid = false;
+      } else if (password.length < 6) {
+        passwordError.textContent = "At least 6 characters.";
+        valid = false;
+      }
+
+      if (!confirmPassword) {
+        confirmPasswordError.textContent = "Please confirm password.";
+        valid = false;
+      } else if (password !== confirmPassword) {
+        confirmPasswordError.textContent = "Passwords do not match.";
+        valid = false;
+      }
+
+      if (!terms) {
+        termsError.textContent = "You must agree to the terms.";
+        valid = false;
+      }
+
+      if (valid) {
+        successMsg.textContent = "Registration successful!";
+        successMsg.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
