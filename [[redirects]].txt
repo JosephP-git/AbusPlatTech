@@ -1,4 +1,0 @@
-[[redirects]]
-from = "/*"
-to = "/PlatTechRegForm.html"
-status = 200
